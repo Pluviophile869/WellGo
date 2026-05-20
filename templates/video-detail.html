@@ -1,0 +1,1123 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    {% include 'pwa-head.html' %}
+    <meta name="description" content="视频详情 - 观看体操舞蹈教学视频，学习动作要点和技巧">
+    <meta name="keywords" content="视频详情,体操,舞蹈,教学,动作要点">
+    <title>视频详情 - 体操舞蹈教学视频库</title>
+
+    <!-- 引入样式文件 -->
+    <link rel="stylesheet" href="/static/styles.css">
+    <style>
+        /* ============================================
+               全局变量（与styles.css保持一致）
+               ============================================ */
+        :root {
+            /* 主色调 */
+            --primary-color: #6366f1;
+            --primary-hover: #4f46e5;
+            --secondary-color: #8b5cf6;
+            --accent-color: #a855f7;
+
+            /* 背景色 */
+            --bg-primary: #f8fafc;
+            --bg-secondary: #ffffff;
+            --bg-dark: #1e293b;
+
+            /* 文字颜色 */
+            --text-primary: #1e293b;
+            --text-secondary: #64748b;
+            --text-light: #94a3b8;
+
+            /* 边框和阴影 */
+            --border-color: #e2e8f0;
+            --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.05);
+            --shadow-md: 0 4px 6px rgba(0, 0, 0, 0.1);
+            --shadow-lg: 0 10px 15px rgba(0, 0, 0, 0.1);
+            --shadow-hover: 0 20px 25px rgba(0, 0, 0, 0.15);
+
+            /* 圆角 */
+            --radius-sm: 0.375rem;
+            --radius-md: 0.5rem;
+            --radius-lg: 0.75rem;
+            --radius-xl: 1rem;
+
+            /* 间距 */
+            --spacing-xs: 0.5rem;
+            --spacing-sm: 1rem;
+            --spacing-md: 1.5rem;
+            --spacing-lg: 2rem;
+            --spacing-xl: 3rem;
+
+            /* 字体 */
+            --font-sans: 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-sans);
+            color: var(--text-primary);
+            background-color: var(--bg-primary);
+            min-height: 100vh;
+        }
+
+        /* ============================================
+               导航栏样式（统一为video-upload样式）
+               ============================================ */
+        .navbar {
+            background: var(--bg-secondary);
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid var(--border-color);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .nav-brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary-color);
+        }
+
+        .nav-brand i {
+            font-size: 1.75rem;
+        }
+
+        .nav-brand .logo-text {
+            background: linear-gradient(135deg, var(--primary-color), var(--accent-color));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-weight: 800;
+        }
+
+        .nav-brand .platform-text {
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 1.5rem;
+            align-items: center;
+        }
+
+        .nav-link {
+            color: var(--text-secondary);
+            text-decoration: none;
+            padding: 8px 16px;
+            border-radius: var(--radius-md);
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: 500;
+        }
+
+        .nav-link:hover,
+        .nav-link.active {
+            color: var(--primary-color);
+            background: var(--bg-primary);
+        }
+
+        .user-menu {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .user-avatar {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary-color), var(--accent-color));
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .logout-btn {
+            padding: 6px 12px;
+            background: var(--bg-primary);
+            border: none;
+            border-radius: var(--radius-md);
+            color: var(--text-secondary);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .logout-btn:hover {
+            background: var(--border-color);
+        }
+
+        /* 移动端菜单按钮 */
+        .navbar-toggle {
+            display: none;
+            background: none;
+            border: none;
+            cursor: pointer;
+            flex-direction: column;
+            gap: 4px;
+            padding: 8px;
+        }
+
+        .navbar-toggle span {
+            display: block;
+            width: 24px;
+            height: 2px;
+            background-color: var(--text-secondary);
+            transition: all 0.3s ease;
+        }
+
+        /* 移动端样式 - 统一与video-upload一致 */
+        @media (max-width: 768px) {
+            body {
+                padding-bottom: 60px;
+            }
+
+            .navbar {
+                padding: 0.75rem 1rem;
+                height: 60px;
+            }
+
+            .nav-brand .platform-text {
+                display: none;
+            }
+
+            .nav-links {
+                display: flex;
+                position: fixed;
+                bottom: 0;
+                left: 0;
+                right: 0;
+                background: white;
+                padding: 0.5rem;
+                border-top: 2px solid var(--border-color);
+                z-index: 1000;
+                justify-content: space-around;
+                box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.1);
+            }
+
+            .nav-link {
+                flex-direction: row;
+                padding: 8px 12px;
+                font-size: 0.8rem;
+                flex: 1;
+                justify-content: center;
+            }
+
+            .nav-link i {
+                font-size: 1.2rem;
+            }
+
+            .user-menu {
+                display: flex;
+                align-items: center;
+                gap: 8px;
+            }
+
+            .user-avatar {
+                width: 32px;
+                height: 32px;
+            }
+
+            .logout-btn {
+                display: none;
+            }
+
+            .logout-btn i {
+                font-size: 1.2rem;
+            }
+
+            .navbar-toggle {
+                display: flex;
+            }
+
+            #userName {
+                display: none;
+            }
+
+            main {
+                padding-bottom: 60px;
+            }
+        }
+
+        /* 收藏数量显示 */
+        .navbar-favorites {
+            display: flex;
+            align-items: center;
+            margin-left: var(--spacing-md);
+        }
+
+        .favorites-link {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            color: var(--text-primary);
+            transition: all 0.3s ease;
+            padding: var(--spacing-xs) var(--spacing-sm);
+            border-radius: var(--radius-md);
+            text-decoration: none;
+        }
+
+        .favorites-link:hover {
+            background-color: rgba(99, 102, 241, 0.1);
+            color: var(--primary-color);
+        }
+
+        .favorites-link svg {
+            width: 24px;
+            height: 24px;
+        }
+
+        .favorites-count {
+            background: linear-gradient(135deg, var(--primary-color), var(--accent-color));
+            color: white;
+            font-size: 0.75rem;
+            font-weight: 600;
+            min-width: 20px;
+            height: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 10px;
+            padding: 0 6px;
+        }
+
+        /* ============================================
+               页脚样式（统一为video-upload样式，版权信息居中）
+               ============================================ */
+        .footer {
+            background-color: var(--bg-dark);
+            color: white;
+            padding: 3rem 0 1.5rem;
+            margin-top: 3rem;
+        }
+
+        .footer-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1rem;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-section h4 {
+            font-size: 1.25rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        .footer-section p {
+            color: var(--text-light);
+            line-height: 1.8;
+        }
+
+        .footer-links {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .footer-links a {
+            color: var(--text-light);
+            transition: all 0.3s ease;
+            text-decoration: none;
+        }
+
+        .footer-links a:hover {
+            color: white;
+            padding-left: 4px;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding-top: 2rem;
+            margin-top: 2rem;
+            text-align: center;
+            width: 100%;
+        }
+
+        .footer-bottom p {
+            margin: 0;
+            color: var(--text-light);
+            font-size: 0.9rem;
+        }
+
+        /* 移动端页脚样式 */
+        @media (max-width: 768px) {
+            .footer {
+                padding: 1.5rem 1rem;
+                margin-bottom: 60px;
+            }
+
+            .footer-container {
+                padding: 0;
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+                text-align: center;
+            }
+
+            .footer-section {
+                text-align: center;
+            }
+
+            .footer-section h4 {
+                margin-bottom: 0.75rem;
+                font-size: 1rem;
+            }
+
+            .footer-section p {
+                font-size: 0.85rem;
+                line-height: 1.5;
+            }
+
+            .footer-links {
+                align-items: center;
+            }
+
+            .footer-links a {
+                font-size: 0.85rem;
+            }
+
+            .footer-bottom {
+                padding-top: 1.5rem;
+                margin-top: 1.5rem;
+            }
+
+            .footer-bottom p {
+                font-size: 0.8rem;
+            }
+
+            .footer-section div[style*="margin-top: 1rem"] {
+                display: flex;
+                justify-content: center;
+                gap: 1rem;
+            }
+
+            .footer-section svg {
+                width: 20px;
+                height: 20px;
+            }
+        }
+
+        /* ============================================
+               视频详情页内容样式（保持不变）
+               ============================================ */
+        .video-detail-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem 1rem;
+        }
+
+        .video-player-wrapper {
+            background-color: var(--bg-dark);
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            margin-bottom: 2rem;
+        }
+
+        .video-player {
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            background: #0f172a center/cover no-repeat;
+        }
+
+        .video-player--embed {
+            position: relative;
+            padding: 0;
+        }
+
+        .video-player--embed iframe {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            border: 0;
+        }
+
+        .video-source-note {
+            padding: 10px 14px;
+            font-size: 0.8125rem;
+            color: var(--text-secondary);
+            background: var(--bg-secondary);
+            border-top: 1px solid var(--border-color);
+        }
+
+        .video-source-note a {
+            margin-left: 8px;
+            color: var(--primary-color);
+            font-weight: 600;
+        }
+
+        .detail-action-btn--primary {
+            background: linear-gradient(135deg, var(--primary-color), var(--accent-color));
+            color: #fff !important;
+            border-color: transparent !important;
+            text-decoration: none;
+        }
+
+        .detail-action-btn--primary:hover {
+            opacity: 0.92;
+            color: #fff;
+        }
+
+        .play-button {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, var(--primary-color), var(--accent-color));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .play-button:hover {
+            transform: scale(1.1);
+        }
+
+        .play-button svg {
+            width: 40px;
+            height: 40px;
+            color: white;
+            margin-left: 4px;
+        }
+
+        .video-info-section {
+            background-color: var(--bg-secondary);
+            border-radius: var(--radius-lg);
+            padding: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .video-info-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 1rem;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .video-detail-title {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            flex: 1;
+            min-width: 300px;
+        }
+
+        .video-detail-meta {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .meta-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--text-secondary);
+            font-size: 0.9375rem;
+        }
+
+        .meta-item svg {
+            width: 18px;
+            height: 18px;
+        }
+
+        .video-description {
+            color: var(--text-secondary);
+            line-height: 1.8;
+            margin-bottom: 1rem;
+        }
+
+        .video-points {
+            background-color: var(--bg-primary);
+            border-radius: var(--radius-lg);
+            padding: 2rem;
+        }
+
+        .video-points h3 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 1rem;
+        }
+
+        .points-list {
+            display: grid;
+            gap: 0.5rem;
+        }
+
+        .point-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.5rem;
+            padding: 0.5rem;
+            background-color: var(--bg-secondary);
+            border-radius: var(--radius-md);
+            transition: all 0.3s ease;
+        }
+
+        .point-item:hover {
+            transform: translateX(4px);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .point-number {
+            width: 28px;
+            height: 28px;
+            background: linear-gradient(135deg, var(--primary-color), var(--accent-color));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 600;
+            font-size: 0.875rem;
+            flex-shrink: 0;
+        }
+
+        .point-text {
+            color: var(--text-primary);
+            line-height: 1.6;
+        }
+
+        .related-videos-section {
+            margin-top: 3rem;
+        }
+
+        .related-videos-section h3 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 1.5rem;
+        }
+
+        .videos-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .video-card {
+            background-color: var(--bg-secondary);
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            box-shadow: var(--shadow-md);
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .video-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .video-thumbnail {
+            position: relative;
+            width: 100%;
+            height: 180px;
+            overflow: hidden;
+            background-color: var(--bg-dark);
+        }
+
+        .video-thumbnail img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .video-duration {
+            position: absolute;
+            bottom: 0.5rem;
+            right: 0.5rem;
+            background-color: rgba(0, 0, 0, 0.8);
+            color: white;
+            padding: 2px 8px;
+            border-radius: var(--radius-sm);
+            font-size: 0.8125rem;
+            font-weight: 500;
+        }
+
+        .video-content {
+            padding: 1rem;
+        }
+
+        .video-title {
+            font-size: 1.125rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 0.5rem;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .video-instructor {
+            font-size: 0.9375rem;
+            color: var(--text-secondary);
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .video-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 0.5rem;
+        }
+
+        .video-difficulty {
+            padding: 4px 12px;
+            border-radius: var(--radius-sm);
+            font-size: 0.8125rem;
+            font-weight: 500;
+        }
+
+        .difficulty-easy {
+            background-color: #dcfce7;
+            color: #166534;
+        }
+
+        .difficulty-medium {
+            background-color: #fef3c7;
+            color: #92400e;
+        }
+
+        .difficulty-hard {
+            background-color: #fee2e2;
+            color: #991b1b;
+        }
+
+        .video-views {
+            font-size: 0.875rem;
+            color: var(--text-light);
+        }
+
+        /* 视频卡片操作按钮 */
+        .video-card-actions {
+            position: absolute;
+            top: 0.5rem;
+            right: 0.5rem;
+            display: flex;
+            gap: 0.25rem;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .video-card:hover .video-card-actions {
+            opacity: 1;
+        }
+
+        .video-action-btn {
+            width: 36px;
+            height: 36px;
+            background-color: rgba(0, 0, 0, 0.7);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: none;
+            padding: 0;
+        }
+
+        .video-action-btn:hover {
+            background-color: var(--primary-color);
+            transform: scale(1.1);
+        }
+
+        .video-action-btn svg {
+            width: 18px;
+            height: 18px;
+        }
+
+        .video-action-btn.active {
+            color: #ef4444;
+        }
+
+        .video-action-btn.active svg {
+            fill: #ef4444;
+        }
+
+        /* 视频详情页操作按钮 */
+        .video-detail-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.375rem;
+            margin-top: 0.75rem;
+        }
+
+        .detail-action-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.25rem;
+            padding: 0.35rem 0.65rem;
+            border: 1.5px solid var(--border-color);
+            border-radius: 8px;
+            background-color: var(--bg-secondary);
+            color: var(--text-primary);
+            font-size: 0.75rem;
+            font-weight: 500;
+            line-height: 1.2;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            white-space: nowrap;
+        }
+
+        .detail-action-btn:hover {
+            border-color: var(--primary-color);
+            color: var(--primary-color);
+        }
+
+        .detail-action-btn.active {
+            background-color: var(--primary-color);
+            color: white;
+            border-color: var(--primary-color);
+        }
+
+        .detail-action-btn svg {
+            width: 14px;
+            height: 14px;
+            flex-shrink: 0;
+        }
+
+        .detail-action-btn.active svg {
+            fill: currentColor;
+        }
+
+        .learned-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            padding: 4px 12px;
+            background-color: #dcfce7;
+            color: #166534;
+            border-radius: var(--radius-sm);
+            font-size: 0.8125rem;
+            font-weight: 500;
+        }
+
+        .learned-badge svg {
+            width: 14px;
+            height: 14px;
+        }
+
+        @media (max-width: 768px) {
+            .video-detail-title {
+                font-size: 1.5rem;
+            }
+
+            .videos-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .video-detail-actions {
+                gap: 0.3rem;
+            }
+
+            .detail-action-btn {
+                padding: 0.3rem 0.55rem;
+                font-size: 0.6875rem;
+            }
+
+            .detail-action-btn svg {
+                width: 12px;
+                height: 12px;
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body class="app-shell">
+    <!-- 导航栏（统一为video-upload样式） -->
+    <nav class="navbar">
+        <div class="nav-brand">
+            <i class="fas fa-heartbeat"></i>
+            <span class="logo-text">WellGo</span>
+            <span class="platform-text">智能舞蹈体操教学评估平台</span>
+        </div>
+
+        <button class="navbar-toggle" aria-label="切换菜单">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+
+        <div class="nav-links">
+            <a href="/video-upload" class="nav-link">
+                <i class="fas fa-home"></i> 首页
+            </a>
+            <a href="/LearningPage" class="nav-link active">
+                <i class="fas fa-dumbbell"></i> 学习
+            </a>
+            <a href="/progress" class="nav-link">
+                <i class="fas fa-chart-line"></i> 进度
+            </a>
+        </div>
+
+        <!-- 收藏数量显示 -->
+        <div class="navbar-favorites">
+            <a href="user-center.html" class="favorites-link" aria-label="查看收藏">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path
+                        d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z">
+                    </path>
+                </svg>
+                <span class="favorites-count" id="favoritesCount">0</span>
+            </a>
+        </div>
+
+        <div class="user-menu">
+            <div class="user-avatar" id="userAvatar">U</div>
+            <span id="userName">用户</span>
+            <button class="logout-btn" onclick="logout()">
+                <i class="fas fa-sign-out-alt"></i> 退出
+            </button>
+        </div>
+    </nav>
+
+    <!-- 视频详情内容区域 -->
+    <main class="video-detail-container">
+        <!-- 视频播放器（由 script.js 注入 YouTube 或占位） -->
+        <div class="video-player-wrapper" id="videoPlayerWrapper"></div>
+
+        <!-- 视频信息区域 -->
+        <section class="video-info-section">
+            <div class="video-info-header">
+                <h1 class="video-detail-title">基础体操入门 - 热身运动</h1>
+
+                <div class="video-detail-meta">
+                    <div class="meta-item meta-category">
+                        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.994 1.994 0 013 12V7a4 4 0 014-4z">
+                            </path>
+                        </svg>
+                        基础动作
+                    </div>
+
+                    <div class="meta-item meta-instructor">
+                        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path>
+                        </svg>
+                        张美丽
+                    </div>
+
+                    <div class="meta-item meta-duration">
+                        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                        </svg>
+                        12:30
+                    </div>
+
+                    <div class="meta-item meta-difficulty">
+                        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+                        </svg>
+                        <span class="video-difficulty difficulty-easy">初级</span>
+                    </div>
+
+                    <div class="meta-item meta-views">
+                        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z">
+                            </path>
+                        </svg>
+                        1.5万 次观看
+                    </div>
+                </div>
+            </div>
+
+            <p class="video-description">
+                本课程教授体操舞蹈的基础热身动作，包括头部、肩部、腰部、腿部等各个部位的拉伸和活动，帮助学员在开始正式训练前做好充分准备，预防运动损伤。通过本课程的学习，您将掌握科学的热身方法，为后续的训练打下坚实基础。
+            </p>
+        </section>
+
+        <!-- 动作要点区域 -->
+        <section class="video-points">
+            <h3>动作要点</h3>
+            <div class="points-list">
+                <div class="point-item">
+                    <span class="point-number">1</span>
+                    <span class="point-text">头部运动：左右旋转、前后点头，每个动作重复8次，动作要缓慢柔和，避免用力过猛</span>
+                </div>
+                <div class="point-item">
+                    <span class="point-number">2</span>
+                    <span class="point-text">肩部运动：绕肩、扩胸运动，每个动作重复10次，感受肩部肌肉的拉伸</span>
+                </div>
+                <div class="point-item">
+                    <span class="point-number">3</span>
+                    <span class="point-text">腰部运动：左右侧弯、前后弯曲，注意动作幅度适中，不要过度扭转</span>
+                </div>
+                <div class="point-item">
+                    <span class="point-number">4</span>
+                    <span class="point-text">腿部运动：弓步压腿、侧压腿，每侧保持20秒，感受腿部肌肉的拉伸</span>
+                </div>
+                <div class="point-item">
+                    <span class="point-number">5</span>
+                    <span class="point-text">全身协调：开合跳30次，提升心率，让身体进入运动状态</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- 相关推荐视频区域 -->
+        <section class="related-videos-section">
+            <h3>相关推荐</h3>
+            <div class="videos-grid related-videos-grid">
+                <!-- 相关推荐视频将由 JavaScript 动态生成 -->
+            </div>
+        </section>
+    </main>
+
+    <!-- 页脚（统一为video-upload样式，版权信息居中） -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-content">
+                <!-- 关于 -->
+                <div class="footer-section">
+                    <h4>关于我们</h4>
+                    <p>
+                        专业的体操舞蹈教学平台，提供从基础到高级的完整课程体系。
+                        让每个人都能享受舞蹈的快乐。
+                    </p>
+                </div>
+
+                <!-- 快速链接 -->
+                <div class="footer-section">
+                    <h4>快速链接</h4>
+                    <nav class="footer-links">
+                        <a href="video-upload.html">首页</a>
+                        <a href="video-library.html">视频库</a>
+                        <a href="LearningPage.html#about">关于我们</a>
+                        <a href="#">联系方式</a>
+                    </nav>
+                </div>
+
+                <!-- 分类 -->
+                <div class="footer-section">
+                    <h4>热门分类</h4>
+                    <nav class="footer-links">
+                        <a href="video-library.html">基础动作</a>
+                        <a href="video-library.html">舞蹈组合</a>
+                        <a href="video-library.html">技巧训练</a>
+                        <a href="video-library.html">表演展示</a>
+                    </nav>
+                </div>
+
+                <!-- 联系方式 -->
+                <div class="footer-section">
+                    <h4>联系我们</h4>
+                    <p>
+                        如有任何问题或建议，欢迎随时联系我们。
+                    </p>
+                    <div style="margin-top: 1rem;">
+                        <a href="#" style="color: #94a3b8; margin-right: 1rem;">
+                            <svg style="width: 24px; height: 24px;" fill="currentColor" viewBox="0 0 24 24">
+                                <path
+                                    d="M24 4.557c-.883.392-1.832.656-2.828.775 1.017-.609 1.798-1.574 2.165-2.724-.951.564-2.005.974-3.127 1.195-.897-.957-2.178-1.555-3.594-1.555-3.179 0-5.515 2.966-4.797 6.045-4.091-.205-7.719-2.165-10.148-5.144-1.29 2.213-.669 5.108 1.523 6.574-.806-.026-1.566-.247-2.229-.616-.054 2.281 1.581 4.415 3.949 4.89-.693.188-1.452.232-2.224.084.626 1.956 2.444 3.379 4.6 3.419-2.07 1.623-4.678 2.348-7.29 2.04 2.179 1.397 4.768 2.212 7.548 2.212 9.142 0 14.307-7.721 13.995-14.646.962-.695 1.797-1.562 2.457-2.549z" />
+                            </svg>
+                        </a>
+                        <a href="#" style="color: #94a3b8; margin-right: 1rem;">
+                            <svg style="width: 24px; height: 24px;" fill="currentColor" viewBox="0 0 24 24">
+                                <path
+                                    d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z" />
+                            </svg>
+                        </a>
+                        <a href="#" style="color: #94a3b8;">
+                            <svg style="width: 24px; height: 24px;" fill="currentColor" viewBox="0 0 24 24">
+                                <path
+                                    d="M19.615 3.184c-3.604-.246-11.631-.245-15.23 0-3.897.266-4.356 2.62-4.385 8.816.029 6.185.484 8.549 4.385 8.816 3.6.245 11.626.246 15.23 0 3.897-.266 4.356-2.62 4.385-8.816-.029-6.185-.484-8.549-4.385-8.816zm-10.615 12.816v-8l8 3.993-8 4.007z" />
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 版权信息（已居中） -->
+            <div class="footer-bottom">
+                <p>&copy; 2024 体操舞蹈教学视频库. 保留所有权利.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- 引入脚本文件 -->
+    <script src="/static/video-data.js"></script>
+    <script src="/static/script.js"></script>
+    <script>
+        function logout() {
+            if (confirm('确定要退出登录吗？')) {
+                localStorage.removeItem('wellgo_user');
+                window.location.href = 'video-upload.html';
+            }
+        }
+
+        // 移动端菜单切换
+        function toggleMobileMenu() {
+            const navLinks = document.querySelector('.nav-links');
+            const menuBtn = document.querySelector('.navbar-toggle');
+            const spans = menuBtn.querySelectorAll('span');
+
+            navLinks.classList.toggle('active');
+
+            if (navLinks.classList.contains('active')) {
+                spans[0].style.transform = 'rotate(45deg) translate(5px, 5px)';
+                spans[1].style.opacity = '0';
+                spans[2].style.transform = 'rotate(-45deg) translate(7px, -6px)';
+            } else {
+                spans[0].style.transform = 'none';
+                spans[1].style.opacity = '1';
+                spans[2].style.transform = 'none';
+            }
+        }
+
+        document.querySelector('.navbar-toggle')?.addEventListener('click', toggleMobileMenu);
+    </script>
+</body>
+
+</html>

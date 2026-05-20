@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    {% include 'pwa-head.html' %}
+    <meta name="description" content="视频库 - 浏览所有体操舞蹈教学视频，支持搜索和筛选功能">
+    <meta name="keywords" content="视频库,体操,舞蹈,教学,搜索,筛选">
+    <title>视频库 - 体操舞蹈教学视频库</title>
+
+    <link rel="stylesheet" href="/static/styles.css">
+    <link rel="stylesheet" href="/static/video-library.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body class="app-shell" data-app-page="video-library">
+    <nav class="navbar">
+        <div class="nav-brand">
+            <i class="fas fa-heartbeat"></i>
+            <span class="logo-text">WellGo</span>
+            <span class="platform-text">智能舞蹈体操教学评估平台</span>
+        </div>
+
+        <button class="navbar-toggle" aria-label="切换菜单">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+
+        <div class="nav-links">
+            <a href="/video-upload" class="nav-link">
+                <i class="fas fa-home"></i> 首页
+            </a>
+            <a href="/LearningPage" class="nav-link active">
+                <i class="fas fa-dumbbell"></i> 学习
+            </a>
+            <a href="/progress" class="nav-link">
+                <i class="fas fa-chart-line"></i> 进度
+            </a>
+        </div>
+
+        <div class="user-menu">
+            <div class="user-avatar" id="userAvatar">U</div>
+            <span id="userName">用户</span>
+            <button type="button" class="logout-btn" onclick="logout()">
+                <i class="fas fa-sign-out-alt"></i> 退出
+            </button>
+        </div>
+    </nav>
+
+    <main class="app-main-scroll library-page-main">
+        <section class="search-filter-section">
+            <div class="container library-search-sticky">
+                <div class="search-box">
+                    <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="11" cy="11" r="8"></circle>
+                        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                    </svg>
+                    <input type="text" id="searchInput" placeholder="搜索标题、描述或讲师…" aria-label="搜索视频">
+                    <button type="button" class="clear-search is-hidden" id="clearSearch" aria-label="清除搜索">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <line x1="18" y1="6" x2="6" y2="18"></line>
+                            <line x1="6" y1="6" x2="18" y2="18"></line>
+                        </svg>
+                    </button>
+                </div>
+
+                <div class="library-category-scroll">
+                    <div class="library-category-chips" id="libraryCategoryChips" role="tablist" aria-label="视频分类（单选）">
+                        <button type="button" class="library-chip library-chip--all active" data-category="" role="tab" aria-selected="true">全部</button>
+                        <button type="button" class="library-chip" data-category="基础动作" role="tab">基础动作</button>
+                        <button type="button" class="library-chip" data-category="舞蹈组合" role="tab">舞蹈组合</button>
+                        <button type="button" class="library-chip" data-category="技巧训练" role="tab">技巧训练</button>
+                        <button type="button" class="library-chip" data-category="表演展示" role="tab">表演展示</button>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <section class="section library-results-section" id="libraryResultsSection">
+            <div class="container">
+                <div class="videos-grid" id="videosGrid">
+                    <!-- 视频卡片将由 JavaScript 动态生成 -->
+                </div>
+
+                <div class="pagination">
+                    <button type="button" class="pagination-button pagination-prev" aria-label="上一页">
+                        <svg class="pagination-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polyline points="15 18 9 12 15 6"></polyline>
+                        </svg>
+                        上一页
+                    </button>
+                    <div class="pagination-numbers"></div>
+                    <button type="button" class="pagination-button pagination-next" aria-label="下一页">
+                        下一页
+                        <svg class="pagination-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polyline points="9 18 15 12 9 6"></polyline>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>关于我们</h4>
+                    <p>
+                        专业的体操舞蹈教学平台，提供从基础到高级的完整课程体系。
+                        让每个人都能享受舞蹈的快乐。
+                    </p>
+                </div>
+
+                <div class="footer-section">
+                    <h4>快速链接</h4>
+                    <nav class="footer-links">
+                        <a href="/LearningPage">学习</a>
+                        <a href="/video-library">视频库</a>
+                        <a href="/LearningPage#about">关于我们</a>
+                        <a href="#">联系方式</a>
+                    </nav>
+                </div>
+
+                <div class="footer-section">
+                    <h4>热门分类</h4>
+                    <nav class="footer-links">
+                        <a href="/video-library?category=基础动作">基础动作</a>
+                        <a href="/video-library?category=舞蹈组合">舞蹈组合</a>
+                        <a href="/video-library?category=技巧训练">技巧训练</a>
+                        <a href="/video-library?category=表演展示">表演展示</a>
+                    </nav>
+                </div>
+
+                <div class="footer-section">
+                    <h4>联系我们</h4>
+                    <p>如有任何问题或建议，欢迎随时联系我们。</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="/static/video-data.js"></script>
+    <script src="/static/script.js"></script>
+    <script>
+        function logout() {
+            if (confirm('确定要退出登录吗？')) {
+                alert('登出功能开发中');
+            }
+        }
+    </script>
+</body>
+
+</html>

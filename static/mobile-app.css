@@ -1,0 +1,344 @@
+/* WellGo 移动端 App 化布局 */
+:root {
+  --app-header-height: 56px;
+  --app-tabbar-height: 64px;
+  --app-safe-bottom: env(safe-area-inset-bottom, 0px);
+  --app-safe-top: env(safe-area-inset-top, 0px);
+  --app-radius-card: 16px;
+  --app-touch-min: 44px;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body.app-shell {
+  overscroll-behavior-y: none;
+  padding-bottom: calc(var(--app-tabbar-height) + var(--app-safe-bottom));
+  min-height: 100dvh;
+}
+
+body.app-shell .container {
+  max-width: 100%;
+  box-shadow: none;
+  min-height: 100dvh;
+}
+
+/* 顶部栏：紧凑 App 标题栏 */
+@media (max-width: 768px) {
+  body.app-shell .navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: calc(var(--app-header-height) + var(--app-safe-top));
+    padding-top: var(--app-safe-top);
+    padding-left: max(12px, env(safe-area-inset-left));
+    padding-right: max(12px, env(safe-area-inset-right));
+    padding-bottom: 0;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+    box-shadow: 0 1px 0 rgba(0, 0, 0, 0.04);
+    background: #ffffff;
+  }
+
+  body.app-shell .nav-brand,
+  body.app-shell .navbar-logo {
+    font-size: 1.125rem;
+  }
+
+  body.app-shell .nav-brand .platform-text {
+    display: none !important;
+  }
+
+  body.app-shell .mobile-menu-btn,
+  body.app-shell .navbar-toggle {
+    display: none !important;
+  }
+
+  body.app-shell #userName {
+    display: none !important;
+  }
+
+  body.app-shell .logout-btn {
+    min-width: var(--app-touch-min);
+    min-height: var(--app-touch-min);
+    padding: 0;
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+    border-radius: 12px;
+    background: #f1f5f9;
+  }
+
+  body.app-shell .user-avatar {
+    width: 36px;
+    height: 36px;
+  }
+
+  /* 底部 Tab 栏（挂到 body 下，避免被顶栏 filter 影响定位） */
+  body.app-shell .app-tabbar,
+  body.app-shell .nav-links.app-tabbar,
+  body.app-shell .navbar-menu.app-tabbar {
+    display: flex !important;
+    position: fixed !important;
+    bottom: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+    top: auto !important;
+    flex-direction: row;
+    justify-content: space-around;
+    align-items: stretch;
+    gap: 0;
+    margin: 0;
+    padding: 6px max(8px, env(safe-area-inset-left)) calc(6px + var(--app-safe-bottom)) max(8px, env(safe-area-inset-right));
+    min-height: calc(var(--app-tabbar-height) + var(--app-safe-bottom));
+    background: #ffffff;
+    border-top: 1px solid rgba(0, 0, 0, 0.08);
+    box-shadow: 0 -4px 24px rgba(15, 23, 42, 0.08);
+    z-index: 1200;
+    transform: none !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    list-style: none;
+  }
+
+  body.app-shell .nav-link {
+    flex: 1;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 4px;
+    padding: 6px 4px;
+    min-height: var(--app-touch-min);
+    max-width: none;
+    font-size: 0.6875rem;
+    font-weight: 600;
+    color: #64748b;
+    border-radius: 12px;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body.app-shell .nav-link i {
+    font-size: 1.25rem;
+    line-height: 1;
+  }
+
+  body.app-shell .nav-link.active {
+    color: #667eea;
+    background: rgba(102, 126, 234, 0.1);
+  }
+
+  body.app-shell .nav-link:active {
+    transform: scale(0.96);
+  }
+
+  /* 底部 Tab 栏 - styles.css 页面 (.navbar-menu) */
+  body.app-shell .navbar {
+    padding-bottom: 0;
+  }
+
+  body.app-shell .navbar-container {
+    max-width: 100%;
+    padding: 0 max(12px, env(safe-area-inset-left)) 0 max(12px, env(safe-area-inset-right));
+    padding-top: var(--app-safe-top);
+    min-height: calc(var(--app-header-height) + var(--app-safe-top));
+  }
+
+  body.app-shell .navbar-menu:not(.app-tabbar) {
+    display: none !important;
+  }
+
+  body.app-shell .navbar-menu li {
+    flex: 1;
+    display: flex;
+  }
+
+  body.app-shell .navbar-link {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    padding: 6px 4px;
+    min-height: var(--app-touch-min);
+    font-size: 0.6875rem;
+    font-weight: 600;
+    text-align: center;
+    border-radius: 12px;
+  }
+
+  body.app-shell .navbar-link.active {
+    color: #667eea;
+    background: rgba(102, 126, 234, 0.1);
+  }
+
+  body.app-shell .navbar-favorites {
+    position: fixed;
+    top: calc(var(--app-safe-top) + 10px);
+    right: max(12px, env(safe-area-inset-right));
+    margin: 0;
+    z-index: 1200;
+  }
+
+  body.app-shell main,
+  body.app-shell .progress-container.app-main-scroll,
+  body.app-shell .app-main-scroll {
+    margin-top: 0 !important;
+    padding-left: max(12px, env(safe-area-inset-left));
+    padding-right: max(12px, env(safe-area-inset-right));
+    padding-bottom: calc(var(--app-tabbar-height) + var(--app-safe-bottom) + 16px);
+  }
+
+  body.app-shell:not(.has-subnav) main.app-main-scroll,
+  body.app-shell:not(.has-subnav) .progress-container.app-main-scroll {
+    padding-top: calc(var(--app-header-height) + var(--app-safe-top) + 8px) !important;
+  }
+
+  body.app-shell .hero:first-of-type {
+    margin-top: 0 !important;
+  }
+
+  body.app-shell .hero {
+    border-radius: var(--app-radius-card);
+    margin-left: 0;
+    margin-right: 0;
+  }
+
+  body.app-shell .hero h1,
+  body.app-shell .hero-title {
+    font-size: 1.375rem;
+    line-height: 1.35;
+  }
+
+  body.app-shell .hero-subtitle,
+  body.app-shell .hero-description {
+    font-size: 0.9rem;
+  }
+
+  body.app-shell .btn,
+  body.app-shell .hero-button,
+  body.app-shell button.control-btn {
+    min-height: var(--app-touch-min);
+  }
+
+  body.app-shell .btn-large {
+    width: 100%;
+    max-width: 100%;
+    font-size: 1rem;
+    padding: 14px 20px;
+    border-radius: 14px;
+  }
+
+  body.app-shell .upload-card,
+  body.app-shell .history-card,
+  body.app-shell .category-card,
+  body.app-shell .video-card,
+  body.app-shell .progress-card {
+    border-radius: var(--app-radius-card);
+    box-shadow: 0 2px 12px rgba(15, 23, 42, 0.06);
+  }
+
+  body.app-shell .upload-dual-section,
+  body.app-shell .hero-features {
+    gap: 12px;
+  }
+
+  body.app-shell .feature-item {
+    min-width: 0;
+    max-width: none;
+    flex: 1 1 calc(50% - 6px);
+  }
+
+  body.app-shell .hero-features {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+
+  body.app-shell .auth-modal .auth-content {
+    border-radius: 20px 20px 0 0;
+    max-height: 92dvh;
+    align-self: flex-end;
+  }
+
+  body.app-shell .auth-modal {
+    align-items: flex-end;
+    padding: 0;
+  }
+
+  body.app-shell .progress-header {
+    border-radius: 0 0 var(--app-radius-card) var(--app-radius-card);
+    padding: 1.25rem 1rem;
+  }
+
+  body.app-shell .header-stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+
+
+  body.app-shell .videos-grid,
+  body.app-shell .categories-grid {
+    gap: 12px;
+  }
+
+  body.app-shell .search-filter-section {
+    position: sticky;
+    top: calc(var(--app-header-height) + var(--app-safe-top));
+    z-index: 100;
+    background: #f8fafc;
+    padding: 12px 0;
+    margin-bottom: 8px;
+  }
+
+  body.app-shell .video-detail-player {
+    border-radius: var(--app-radius-card);
+    overflow: hidden;
+  }
+
+  body.app-shell .hero-page-compact {
+    padding: 1.25rem 0;
+  }
+
+  body.app-shell .hero-title-compact {
+    font-size: 1.5rem;
+  }
+
+  body.app-shell .detail-action-btn {
+    min-height: var(--app-touch-min);
+    border-radius: 12px;
+  }
+
+  /* 移动端隐藏页脚与底部冗余信息区 */
+  body.app-shell footer.footer,
+  body.app-shell .container > footer,
+  body.app-shell section#about {
+    display: none !important;
+  }
+}
+
+@media (max-width: 768px) and (min-width: 769px) {
+  /* noop - breakpoint guard */
+}
+
+/* 桌面端恢复常规导航 */
+@media (min-width: 769px) {
+  body.app-shell {
+    padding-bottom: 0;
+  }
+
+  body.app-shell .container {
+    max-width: 1200px;
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+  }
+}
+
+/* PWA 独立窗口 */
+@media (display-mode: standalone) {
+  body.app-shell .navbar,
+  body.app-shell .nav-links,
+  body.app-shell .navbar-menu {
+    background: rgba(255, 255, 255, 0.98);
+  }
+}

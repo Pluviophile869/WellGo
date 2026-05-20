@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    {% include 'pwa-head.html' %}
+    <meta name="description" content="体操舞蹈教学视频库 - 专业的体操舞蹈教学平台，提供基础动作、舞蹈组合、技巧训练等视频课程">
+    <meta name="keywords" content="体操,舞蹈,教学,视频,训练,基础动作">
+    <title>体操舞蹈教学视频库 - 首页</title>
+
+    <!-- 引入样式文件 -->
+    <link rel="stylesheet" href="/static/styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* 与主应用一致的导航栏样式 */
+        .navbar {
+            background: white;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid #e2e8f0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+        }
+
+        .nav-brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #667eea;
+        }
+
+        .nav-brand i {
+            font-size: 1.75rem;
+            color: #667eea;
+        }
+
+        .nav-brand .logo-text {
+            background: linear-gradient(135deg, #667eea, #7c3aed);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-weight: 800;
+        }
+
+        .nav-brand .platform-text {
+            font-size: 0.8rem;
+            color: #64748b;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 1.5rem;
+            align-items: center;
+        }
+
+        .nav-link {
+            color: #475569;
+            text-decoration: none;
+            padding: 8px 16px;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: 500;
+        }
+
+        .nav-link:hover,
+        .nav-link.active {
+            color: #667eea;
+            background: #f8fafc;
+        }
+
+        .user-menu {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .user-avatar {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #667eea, #7c3aed);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .logout-btn {
+            padding: 6px 12px;
+            background: #f1f5f9;
+            border: none;
+            border-radius: 8px;
+            color: #64748b;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .logout-btn:hover {
+            background: #e2e8f0;
+        }
+
+        /* 移动端菜单按钮 */
+        .navbar-toggle {
+            display: none;
+            background: none;
+            border: none;
+            cursor: pointer;
+            flex-direction: column;
+            gap: 4px;
+            padding: 8px;
+        }
+
+        .navbar-toggle span {
+            display: block;
+            width: 24px;
+            height: 2px;
+            background-color: #475569;
+            transition: all 0.3s ease;
+        }
+
+        /* 移动端样式 - 统一与video-upload一致 */
+        @media (max-width: 768px) {
+            body {
+                padding-bottom: 60px;
+            }
+
+            .navbar {
+                padding: 0.75rem 1rem;
+                height: 60px;
+            }
+
+            .nav-brand .platform-text {
+                display: none;
+            }
+
+            .nav-links {
+                display: flex;
+                position: fixed;
+                bottom: 0;
+                left: 0;
+                right: 0;
+                background: white;
+                padding: 0.5rem;
+                border-top: 2px solid #e2e8f0;
+                z-index: 1000;
+                justify-content: space-around;
+                box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.1);
+            }
+
+            .nav-link {
+                flex-direction: row;
+                padding: 8px 12px;
+                font-size: 0.8rem;
+                flex: 1;
+                justify-content: center;
+            }
+
+            .nav-link i {
+                font-size: 1.2rem;
+            }
+
+            .user-menu {
+                display: flex;
+                align-items: center;
+                gap: 8px;
+            }
+
+            .user-avatar {
+                width: 32px;
+                height: 32px;
+            }
+
+            .logout-btn {
+                display: none;
+            }
+
+            .logout-btn i {
+                font-size: 1.2rem;
+            }
+
+            .navbar-toggle {
+                display: flex;
+            }
+
+            #userName {
+                display: none;
+            }
+
+            main {
+                padding-bottom: 60px;
+            }
+        }
+
+        /* 页脚样式 - 统一与video-upload一致 */
+        .footer {
+            background-color: #1e293b;
+            color: white;
+            padding: 3rem 0 1.5rem;
+            margin-top: 3rem;
+        }
+
+        .footer-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1rem;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-section h4 {
+            font-size: 1.25rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        .footer-section p {
+            color: #94a3b8;
+            line-height: 1.8;
+        }
+
+        .footer-links {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .footer-links a {
+            color: #94a3b8;
+            transition: all 0.3s ease;
+            text-decoration: none;
+        }
+
+        .footer-links a:hover {
+            color: white;
+            padding-left: 4px;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding-top: 2rem;
+            margin-top: 2rem;
+            text-align: center;
+            width: 100%;
+        }
+
+        .footer-bottom p {
+            margin: 0;
+            color: #94a3b8;
+            font-size: 0.9rem;
+        }
+
+        /* 移动端页脚样式 */
+        @media (max-width: 768px) {
+            .footer {
+                padding: 1.5rem 1rem;
+                margin-bottom: 60px;
+            }
+
+            .footer-container {
+                padding: 0;
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+                text-align: center;
+            }
+
+            .footer-section {
+                text-align: center;
+            }
+
+            .footer-section h4 {
+                margin-bottom: 0.75rem;
+                font-size: 1rem;
+            }
+
+            .footer-section p {
+                font-size: 0.85rem;
+                line-height: 1.5;
+            }
+
+            .footer-links {
+                align-items: center;
+            }
+
+            .footer-links a {
+                font-size: 0.85rem;
+            }
+
+            .footer-bottom {
+                padding-top: 1.5rem;
+                margin-top: 1.5rem;
+            }
+
+            .footer-bottom p {
+                font-size: 0.8rem;
+            }
+
+            .footer-section div[style*="margin-top: 1rem"] {
+                display: flex;
+                justify-content: center;
+                gap: 1rem;
+            }
+
+            .footer-section svg {
+                width: 20px;
+                height: 20px;
+            }
+        }
+
+        /* 其他样式保持不变 */
+        .hero {
+            background: linear-gradient(135deg, #667eea 0%, #7c3aed 100%);
+            color: white;
+            padding: 3rem 0;
+            text-align: center;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .hero-title {
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+        }
+
+        .hero-description {
+            font-size: 1.125rem;
+            opacity: 0.9;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero-button {
+            display: inline-block;
+            background: white;
+            color: #667eea;
+            padding: 0.75rem 2rem;
+            border-radius: 8px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .hero-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .section {
+            padding: 3rem 0;
+        }
+
+        .section-title {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #1e293b;
+            margin-bottom: 1rem;
+            text-align: center;
+        }
+
+        .section-subtitle {
+            font-size: 1.125rem;
+            color: #64748b;
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .categories-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .category-card {
+            background: white;
+            border-radius: 12px;
+            padding: 1.5rem;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+
+        .category-card:hover {
+            transform: translateY(-4px);
+            border-color: #667eea;
+        }
+
+        .category-icon {
+            width: 64px;
+            height: 64px;
+            margin: 0 auto 1rem;
+            background: linear-gradient(135deg, #667eea, #7c3aed);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+        }
+
+        .category-icon svg {
+            width: 32px;
+            height: 32px;
+        }
+
+        .category-title {
+            font-size: 1.125rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .category-description {
+            color: #64748b;
+            font-size: 0.875rem;
+        }
+
+        @media (max-width: 768px) {
+            .hero {
+                padding: 2rem 0;
+            }
+
+            .hero-title {
+                font-size: 1.5rem;
+            }
+
+            .hero-description {
+                font-size: 0.95rem;
+            }
+
+            .section {
+                padding: 2rem 0;
+            }
+
+            .section-title {
+                font-size: 1.5rem;
+            }
+
+            .section-subtitle {
+                font-size: 0.95rem;
+            }
+
+            .categories-grid {
+                grid-template-columns: 1fr;
+                gap: 1rem;
+            }
+        }
+    </style>
+</head>
+
+<body class="app-shell" data-app-page="learning">
+    <!-- ============================================
+         导航栏（统一为video-upload样式）
+         ============================================ -->
+    <nav class="navbar">
+        <div class="nav-brand">
+            <i class="fas fa-heartbeat"></i>
+            <span class="logo-text">WellGo</span>
+            <span class="platform-text">智能舞蹈体操教学评估平台</span>
+        </div>
+
+        <button class="navbar-toggle" aria-label="切换菜单">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+
+        <div class="nav-links">
+            <a href="/video-upload" class="nav-link">
+                <i class="fas fa-home"></i> 首页
+            </a>
+            <a href="/LearningPage" class="nav-link active">
+                <i class="fas fa-dumbbell"></i> 学习
+            </a>
+            <a href="/progress" class="nav-link">
+                <i class="fas fa-chart-line"></i> 进度
+            </a>
+        </div>
+
+        <div class="user-menu">
+            <div class="user-avatar" id="userAvatar">U</div>
+            <span id="userName">用户</span>
+            <button class="logout-btn" onclick="logout()">
+                <i class="fas fa-sign-out-alt"></i> 退出
+            </button>
+        </div>
+    </nav>
+
+    <main class="app-main-scroll learning-page-main">
+    <header class="hero learning-hero-compact learning-hero-with-categories">
+        <div class="container">
+            <div class="hero-content">
+                <h1 class="hero-title">体操舞蹈教学视频库</h1>
+                <p class="hero-description">
+                    专业的体操舞蹈教学平台，提供从基础动作到高级技巧的完整课程体系。
+                    无论您是初学者还是进阶者，都能在这里找到适合您的教学内容。
+                </p>
+                <a href="/video-library" class="hero-button">浏览全部视频</a>
+
+                <div class="learning-category-section">
+                    <h2 class="learning-category-heading">视频分类</h2>
+                    <div class="learning-category-grid" aria-label="热门分类">
+                    <a href="/video-library?category=%E5%9F%BA%E7%A1%80%E5%8A%A8%E4%BD%9C" class="learning-category-box learning-category-box--on-hero" data-category="基础动作">
+                        <span class="learning-category-box__icon" aria-hidden="true">
+                            <i class="fas fa-child"></i>
+                        </span>
+                        <span class="learning-category-box__title">基础动作</span>
+                        <span class="learning-category-box__desc">基本姿势与热身</span>
+                    </a>
+                    <a href="/video-library?category=%E8%88%9E%E8%B9%88%E7%BB%84%E5%90%88" class="learning-category-box learning-category-box--on-hero" data-category="舞蹈组合">
+                        <span class="learning-category-box__icon" aria-hidden="true">
+                            <i class="fas fa-music"></i>
+                        </span>
+                        <span class="learning-category-box__title">舞蹈组合</span>
+                        <span class="learning-category-box__desc">完整组合编排</span>
+                    </a>
+                    <a href="/video-library?category=%E6%8A%80%E5%B7%A7%E8%AE%AD%E7%BB%83" class="learning-category-box learning-category-box--on-hero" data-category="技巧训练">
+                        <span class="learning-category-box__icon" aria-hidden="true">
+                            <i class="fas fa-bolt"></i>
+                        </span>
+                        <span class="learning-category-box__title">技巧训练</span>
+                        <span class="learning-category-box__desc">进阶技巧提升</span>
+                    </a>
+                    <a href="/video-library?category=%E8%A1%A8%E6%BC%94%E5%B1%95%E7%A4%BA" class="learning-category-box learning-category-box--on-hero" data-category="表演展示">
+                        <span class="learning-category-box__icon" aria-hidden="true">
+                            <i class="fas fa-video"></i>
+                        </span>
+                        <span class="learning-category-box__title">表演展示</span>
+                        <span class="learning-category-box__desc">舞台表现力</span>
+                    </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+    </main>
+
+    <!-- 关于我们区域 -->
+    <section class="section" id="about" style="background-color: #f8fafc;">
+        <div class="container">
+            <h2 class="section-title">关于我们</h2>
+            <p class="section-subtitle">专业的体操舞蹈教学平台</p>
+
+            <div style="max-width: 800px; margin: 0 auto; text-align: center; color: #475569; line-height: 1.8;">
+                <p style="margin-bottom: 1.5rem;">
+                    体操舞蹈教学视频库是一个专注于提供高质量体操舞蹈教学内容的在线平台。
+                    我们汇聚了多位资深舞蹈教练和体操运动员，为学员提供系统化、专业化的教学课程。
+                </p>
+                <p style="margin-bottom: 1.5rem;">
+                    无论您是想学习基础的舞蹈动作，还是希望提升专业技巧，我们的视频库都能满足您的需求。
+                    所有课程都经过精心设计，确保学员能够循序渐进地掌握各项技能。
+                </p>
+                <p>
+                    我们的使命是让更多人感受到体操舞蹈的魅力，帮助每一位学员实现自己的舞蹈梦想。
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================
+         页脚（统一为video-upload样式，版权信息居中）
+         ============================================ -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-content">
+                <!-- 关于 -->
+                <div class="footer-section">
+                    <h4>关于我们</h4>
+                    <p>
+                        专业的体操舞蹈教学平台，提供从基础到高级的完整课程体系。
+                        让每个人都能享受舞蹈的快乐。
+                    </p>
+                </div>
+
+                <!-- 快速链接 -->
+                <div class="footer-section">
+                    <h4>快速链接</h4>
+                    <nav class="footer-links">
+                        <a href="video-upload.html">首页</a>
+                        <a href="/video-library">视频库</a>
+                        <a href="#about">关于我们</a>
+                        <a href="#">联系方式</a>
+                    </nav>
+                </div>
+
+                <!-- 分类 -->
+                <div class="footer-section">
+                    <h4>热门分类</h4>
+                    <nav class="footer-links">
+                        <a href="/video-library?category=基础动作">基础动作</a>
+                        <a href="/video-library?category=舞蹈组合">舞蹈组合</a>
+                        <a href="/video-library?category=技巧训练">技巧训练</a>
+                        <a href="/video-library?category=表演展示">表演展示</a>
+                    </nav>
+                </div>
+
+                <!-- 联系方式 -->
+                <div class="footer-section">
+                    <h4>联系我们</h4>
+                    <p>
+                        如有任何问题或建议，欢迎随时联系我们。
+                    </p>
+                    <div style="margin-top: 1rem;">
+                        <a href="#" style="color: #94a3b8; margin-right: 1rem;">
+                            <svg style="width: 24px; height: 24px;" fill="currentColor" viewBox="0 0 24 24">
+                                <path
+                                    d="M24 4.557c-.883.392-1.832.656-2.828.775 1.017-.609 1.798-1.574 2.165-2.724-.951.564-2.005.974-3.127 1.195-.897-.957-2.178-1.555-3.594-1.555-3.179 0-5.515 2.966-4.797 6.045-4.091-.205-7.719-2.165-10.148-5.144-1.29 2.213-.669 5.108 1.523 6.574-.806-.026-1.566-.247-2.229-.616-.054 2.281 1.581 4.415 3.949 4.89-.693.188-1.452.232-2.224.084.626 1.956 2.444 3.379 4.6 3.419-2.07 1.623-4.678 2.348-7.29 2.04 2.179 1.397 4.768 2.212 7.548 2.212 9.142 0 14.307-7.721 13.995-14.646.962-.695 1.797-1.562 2.457-2.549z" />
+                            </svg>
+                        </a>
+                        <a href="#" style="color: #94a3b8; margin-right: 1rem;">
+                            <svg style="width: 24px; height: 24px;" fill="currentColor" viewBox="0 0 24 24">
+                                <path
+                                    d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z" />
+                            </svg>
+                        </a>
+                        <a href="#" style="color: #94a3b8;">
+                            <svg style="width: 24px; height: 24px;" fill="currentColor" viewBox="0 0 24 24">
+                                <path
+                                    d="M19.615 3.184c-3.604-.246-11.631-.245-15.23 0-3.897.266-4.356 2.62-4.385 8.816.029 6.185.484 8.549 4.385 8.816 3.6.245 11.626.246 15.23 0 3.897-.266 4.356-2.62 4.385-8.816-.029-6.185-.484-8.549-4.385-8.816zm-10.615 12.816v-8l8 3.993-8 4.007z" />
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- 引入脚本文件 -->
+    <script src="/static/script.js"></script>
+
+    <script>
+        // 简单的导航功能
+        function logout() {
+            if (confirm('确定要退出登录吗？')) {
+                // 这里可以添加登出逻辑
+                alert('登出功能开发中');
+            }
+        }
+
+        // 移动端菜单切换
+        function toggleMobileMenu() {
+            const navLinks = document.querySelector('.nav-links');
+            const menuBtn = document.querySelector('.navbar-toggle');
+            const spans = menuBtn.querySelectorAll('span');
+
+            navLinks.classList.toggle('active');
+
+            if (navLinks.classList.contains('active')) {
+                spans[0].style.transform = 'rotate(45deg) translate(5px, 5px)';
+                spans[1].style.opacity = '0';
+                spans[2].style.transform = 'rotate(-45deg) translate(7px, -6px)';
+            } else {
+                spans[0].style.transform = 'none';
+                spans[1].style.opacity = '1';
+                spans[2].style.transform = 'none';
+            }
+        }
+
+        // 绑定移动端菜单按钮
+        document.querySelector('.navbar-toggle')?.addEventListener('click', toggleMobileMenu);
+    </script>
+</body>
+
+</html>

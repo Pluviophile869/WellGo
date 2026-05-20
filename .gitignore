@@ -1,0 +1,31 @@
+# 虚拟环境
+venv/
+env/
+.venv/
+
+# Python 缓存
+__pycache__/
+*.pyc
+*.pyo
+
+# 上传的大视频文件（忽略所有 uploads 下的 mp4 或整个 uploads）
+uploads/*/annotated_reference.mp4
+uploads/*.mp4
+# 如果 uploads 下都是媒体文件，干脆全忽略：
+uploads/
+
+# 大型二进制库文件
+*.so
+*.dll
+*.bin
+*.exe
+
+# IDE
+.vscode/
+.idea/
+*.swp
+
+# 日志和数据库
+*.log
+*.db
+*.sqlite3

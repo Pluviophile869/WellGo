@@ -1,0 +1,494 @@
+/* 视频库页面 */
+
+/* 移动端全局 .container{min-height:100dvh} 会把筛选区撑满一屏，挡住下方视频列表 */
+body.app-shell[data-app-page="video-library"] .container {
+  min-height: 0;
+}
+
+body.app-shell[data-app-page="video-library"] .library-page-main .search-filter-section {
+  position: static;
+  padding-top: 0.5rem;
+  margin-bottom: 0;
+}
+
+body.app-shell[data-app-page="video-library"] .library-results-section {
+  padding-top: 0.75rem;
+  padding-bottom: 1rem;
+}
+
+body.app-shell[data-app-page="video-library"] .library-results-section .videos-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  min-height: 120px;
+}
+
+body.app-shell[data-app-page="video-library"] .library-results-section .video-card {
+  border-radius: 10px;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.08);
+}
+
+body.app-shell[data-app-page="video-library"] .library-results-section .video-card:hover {
+  transform: none;
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.12);
+}
+
+body.app-shell[data-app-page="video-library"] .library-results-section .video-thumbnail {
+  height: 92px;
+}
+
+body.app-shell[data-app-page="video-library"] .library-results-section .video-content {
+  padding: 8px 10px 10px;
+}
+
+body.app-shell[data-app-page="video-library"] .library-results-section .video-title {
+  font-size: 0.75rem;
+  font-weight: 600;
+  margin-bottom: 4px;
+  line-height: 1.35;
+}
+
+body.app-shell[data-app-page="video-library"] .library-results-section .video-instructor {
+  font-size: 0.6875rem;
+  margin-bottom: 4px;
+}
+
+body.app-shell[data-app-page="video-library"] .library-results-section .video-meta {
+  font-size: 0.625rem;
+  gap: 4px;
+  flex-wrap: wrap;
+}
+
+body.app-shell[data-app-page="video-library"] .library-results-section .video-difficulty,
+body.app-shell[data-app-page="video-library"] .library-results-section .video-views {
+  font-size: 0.625rem;
+}
+
+body.app-shell[data-app-page="video-library"] .library-results-section .video-duration {
+  font-size: 0.625rem;
+  padding: 1px 5px;
+}
+
+body.app-shell[data-app-page="video-library"] .library-results-section .video-play-overlay__icon {
+  width: 32px;
+  height: 32px;
+}
+
+body.app-shell[data-app-page="video-library"] .library-results-section .video-play-overlay__icon svg {
+  width: 14px;
+  height: 14px;
+  margin-left: 2px;
+}
+
+body.app-shell[data-app-page="video-library"] .library-results-section .learned-badge {
+  font-size: 0.5625rem;
+  padding: 2px 6px;
+}
+
+body.app-shell[data-app-page="video-library"] .library-results-section .video-action-btn {
+  width: 26px;
+  height: 26px;
+}
+
+body.app-shell[data-app-page="video-library"] .library-results-section .video-action-btn svg {
+  width: 14px;
+  height: 14px;
+}
+
+body.app-shell[data-app-page="video-library"] .library-results-section.section {
+  padding: 0.5rem 0 1rem;
+}
+
+.library-page-main .search-filter-section {
+  padding-top: 0.5rem;
+}
+
+.library-category-scroll {
+  overflow-x: auto;
+  overflow-y: hidden;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  margin: 10px -12px 12px;
+  padding: 0 12px 2px;
+}
+
+.library-category-scroll::-webkit-scrollbar {
+  display: none;
+}
+
+.library-category-chips {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 8px;
+  width: max-content;
+  min-width: 100%;
+}
+
+.library-chip {
+  flex: 0 0 auto;
+  min-height: 30px;
+  padding: 6px 12px;
+  border: 1.5px solid #e2e8f0;
+  border-radius: 999px;
+  background: #ffffff;
+  color: #475569;
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1.2;
+  white-space: nowrap;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.library-chip.active {
+  border-color: #667eea;
+  background: #eef2ff;
+  color: #667eea;
+}
+
+.library-chip--all.active {
+  border-color: #64748b;
+  background: #f1f5f9;
+  color: #334155;
+}
+
+.video-thumbnail .video-play-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(15, 23, 42, 0.25);
+  pointer-events: none;
+  transition: background 0.2s ease;
+}
+
+.video-card:hover .video-play-overlay {
+  background: rgba(15, 23, 42, 0.35);
+}
+
+.video-play-overlay__icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.92);
+  color: #667eea;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+.video-play-overlay__icon svg {
+  width: 22px;
+  height: 22px;
+  margin-left: 3px;
+}
+
+.library-search-sticky {
+  position: sticky;
+  top: calc(var(--app-header-height, 56px) + var(--app-safe-top, 0px));
+  z-index: 900;
+  background: #f8fafc;
+  padding-bottom: 8px;
+  margin-bottom: 8px;
+}
+
+.library-empty-actions {
+  margin-top: 1rem;
+}
+
+.library-empty-actions .hero-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 12px 20px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  color: #ffffff;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.is-hidden {
+  display: none !important;
+}
+
+.clear-search {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* 分页：上一页 / 页码 / 下一页 同一行、紧凑尺寸 */
+body.app-shell[data-app-page="video-library"] .library-results-section .pagination {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  margin-top: 12px;
+  padding: 0 2px;
+}
+
+body.app-shell[data-app-page="video-library"] .library-results-section .pagination-numbers {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  flex: 0 1 auto;
+  min-width: 0;
+  max-width: 55%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+
+body.app-shell[data-app-page="video-library"] .library-results-section .pagination-numbers::-webkit-scrollbar {
+  display: none;
+}
+
+body.app-shell[data-app-page="video-library"] .library-results-section .pagination-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  flex-shrink: 0;
+  min-height: 28px;
+  padding: 4px 8px;
+  border: 1px solid #e2e8f0;
+  border-radius: 6px;
+  background: #ffffff;
+  color: #475569;
+  font-size: 0.6875rem;
+  font-weight: 500;
+  line-height: 1.2;
+  white-space: nowrap;
+  transition: border-color 0.2s ease, color 0.2s ease, background 0.2s ease;
+}
+
+body.app-shell[data-app-page="video-library"] .library-results-section .pagination-button:hover:not(:disabled) {
+  border-color: #667eea;
+  color: #667eea;
+}
+
+body.app-shell[data-app-page="video-library"] .library-results-section .pagination-button.active {
+  background: #667eea;
+  border-color: #667eea;
+  color: #ffffff;
+}
+
+body.app-shell[data-app-page="video-library"] .library-results-section .pagination-button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+body.app-shell[data-app-page="video-library"] .library-results-section .pagination-prev,
+body.app-shell[data-app-page="video-library"] .library-results-section .pagination-next {
+  padding: 4px 10px;
+}
+
+body.app-shell[data-app-page="video-library"] .library-results-section .pagination-icon {
+  width: 12px;
+  height: 12px;
+  flex-shrink: 0;
+}
+
+.library-no-results {
+  grid-column: 1 / -1;
+  text-align: center;
+  padding: 2.5rem 1rem;
+}
+
+.library-no-results i {
+  font-size: 2.5rem;
+  color: #94a3b8;
+  margin-bottom: 1rem;
+}
+
+.library-no-results__title {
+  font-size: 1.125rem;
+  font-weight: 600;
+  color: #334155;
+  margin: 0 0 0.5rem;
+}
+
+.library-no-results__hint {
+  font-size: 0.875rem;
+  color: #64748b;
+  margin: 0 0 1.25rem;
+}
+
+.library-empty-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.library-no-results__link {
+  background: #ffffff !important;
+  color: #667eea !important;
+  border: 2px solid #667eea;
+}
+
+@media (min-width: 769px) {
+  .library-empty-actions {
+    flex-direction: row;
+    justify-content: center;
+  }
+
+  body.app-shell[data-app-page="video-library"] .library-results-section .videos-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    max-width: 720px;
+  }
+}
+
+@media (max-width: 768px) {
+  body.app-shell .library-page-main {
+    padding-top: 0 !important;
+  }
+
+  body.app-shell .library-search-sticky {
+    top: calc(var(--app-header-height, 56px) + var(--app-safe-top, 0px));
+  }
+
+  body.app-shell .library-category-scroll {
+    margin-left: max(-12px, calc(-1 * env(safe-area-inset-left, 0px)));
+    margin-right: max(-12px, calc(-1 * env(safe-area-inset-right, 0px)));
+    padding-left: max(12px, env(safe-area-inset-left, 12px));
+    padding-right: max(12px, env(safe-area-inset-right, 12px));
+  }
+
+  body.app-shell .library-chip {
+    min-height: 32px;
+    font-size: 0.8125rem;
+    padding: 7px 14px;
+  }
+
+  body.app-shell[data-app-page="video-library"] .search-filter-section {
+    padding: 0.5rem 0 0.25rem;
+    margin-bottom: 0;
+  }
+
+  body.app-shell:not([data-app-page="video-library"]) .search-filter-section {
+    padding: 0.5rem 0 0.75rem;
+    margin-bottom: 0.5rem;
+  }
+
+  body.app-shell .search-filter-container {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  body.app-shell .search-box {
+    min-width: 0;
+    width: 100%;
+  }
+
+}
+
+@media (min-width: 769px) {
+  .library-chip {
+    font-size: 0.8125rem;
+    min-height: 32px;
+    padding: 7px 16px;
+  }
+}
+
+/* 顶栏与首页/学习页一致（本页未内联导航样式） */
+body.app-shell[data-app-page="video-library"] .navbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.75rem 1rem;
+  background: #ffffff;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+body.app-shell[data-app-page="video-library"] .nav-brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 700;
+  color: #667eea;
+  text-decoration: none;
+}
+
+body.app-shell[data-app-page="video-library"] .nav-brand .logo-text {
+  font-size: 1.125rem;
+  background: linear-gradient(135deg, #667eea, #7c3aed);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+body.app-shell[data-app-page="video-library"] .nav-brand .platform-text {
+  font-size: 0.75rem;
+  color: #64748b;
+  font-weight: 500;
+}
+
+body.app-shell[data-app-page="video-library"] .nav-links {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+body.app-shell[data-app-page="video-library"] .nav-link {
+  color: #475569;
+  text-decoration: none;
+  padding: 8px 12px;
+  border-radius: 8px;
+  font-size: 0.875rem;
+  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+body.app-shell[data-app-page="video-library"] .nav-link.active {
+  color: #667eea;
+  background: rgba(102, 126, 234, 0.1);
+}
+
+body.app-shell[data-app-page="video-library"] .user-menu {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+body.app-shell[data-app-page="video-library"] .user-avatar {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #667eea, #7c3aed);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.8125rem;
+  font-weight: 600;
+}
+
+body.app-shell[data-app-page="video-library"] .logout-btn {
+  padding: 6px 10px;
+  border: none;
+  border-radius: 8px;
+  background: #f1f5f9;
+  color: #64748b;
+  font-size: 0.8125rem;
+  cursor: pointer;
+}
+
+@media (max-width: 768px) {
+  body.app-shell[data-app-page="video-library"] .nav-brand .platform-text,
+  body.app-shell[data-app-page="video-library"] #userName,
+  body.app-shell[data-app-page="video-library"] .logout-btn {
+    display: none;
+  }
+}
